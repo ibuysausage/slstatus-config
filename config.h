@@ -66,15 +66,17 @@ static const char unknown_str[] = "n/a";
  */
 
 static const char vol[] = "wpctl get-volume @DEFAULT_SINK@ 2>/dev/null | awk '{printf \"%d%%\", $2*100; if (NF>2) printf \" %s\", $3}'";
+static const char backlight[] = "brightnessctl i | awk -F'[()]' '/Current/ {print $2}'"
 
 static const struct arg args[] = {
 	/* function format          argument */
-	{ run_command,     "^c#F38BA8^|^d^ %s ",         vol        },
-	{ disk_perc,       "^c#F38BA8^|^d^ %s%% ",      "/"        },
-	{ disk_used,       "%s ",                       "/"        },
-	{ kernel_release,  "^c#F38BA8^|^d^ Linux %s ",  NULL       },
-	{ ipv4,            "^c#F38BA8^|^d^ %s ",        "wlo1"     },
-	{ wifi_essid,      "^c#F38BA8^|^d^ %s ",        "wlo1",    },
-	{ battery_perc,    "^c#F38BA8^|^d^ %s%% ",      "BAT0"     },
+	{ kernel_release,  "^c#F38BA8^|^d^ Linux %s ",  NULL        },
+	{ disk_perc,       "^c#F38BA8^|^d^  %s%% ",    "/"         },
+	{ disk_used,       "%s ",                       "/"         },
+	{ ipv4,            "^c#F38BA8^|^d^ %s ",        "wlo1"      },
+	{ wifi_essid,      "^c#F38BA8^|^d^ %s ",        "wlo1"      },
+	{ run_command,     "^c#F38DA8^|^d^ 󰃟 %s%% ",    backlight   },
+	{ run_command,     "^c#F38BA8^|^d^  %s ",      vol         },
+	{ battery_perc,    "^c#F38BA8^|^d^  %s%% ",    "BAT0"      },
 	{ datetime,        "^c#F38BA8^|^d^ %s ^c#F38BA8^|^d^",     "%a %F %r" },
 };
