@@ -71,10 +71,10 @@ static const char backlight[] = "brightnessctl i | awk -F'[()]' '/Current/ {prin
 static const struct arg args[] = {
 	/* function format          argument */
 	{ kernel_release,  "^c#F38BA8^|^d^ Linux %s ",  NULL        },
-	{ disk_perc,       "^c#F38BA8^|^d^  %s ",    "/"         },
-	{ disk_used,       "%s ",                       "/"         },
 	{ ipv4,            "^c#F38BA8^|^d^ %s ",        "wlo1"      },
 	{ wifi_essid,      "^c#F38BA8^|^d^ %s ",        "wlo1"      },
+	{ disk_perc,       "^c#F38BA8^|^d^  %s ",      "/"         },
+	{ disk_used,       "%s ",                       "/"         },
 	{ run_command,     "^c#F38DA8^|^d^ 󰃟 %s%% ",    backlight   },
 	{ run_command,     "^c#F38BA8^|^d^  %s ",      vol         },
 	{ battery_perc,    "^c#F38BA8^|^d^  %s%% ",    "BAT0"      },
